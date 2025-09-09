@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import "../index.css";
 
 function Contact() {
@@ -13,7 +14,7 @@ function Contact() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
@@ -29,19 +30,32 @@ function Contact() {
   };
 
   return (
-    <div className="contact-page py-5">
+    <div className="container py-5">
       <div className="container">
-        <h2 className="text-center mb-3">Contact Us</h2>
-        <p className="text-center text-muted mb-5">
-          Reach out to the creators of Plant Palace 🌱
-        </p>
+        {/* Header */}
+        <motion.div
+          className="text-center mb-5 py-5"
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="fw-bold text-success display-5">Contact Us</h2>
+          <p className="text-muted fs-5">
+            Reach out to the creators of Plant Palace 
+          </p>
+        </motion.div>
 
-        {/* Map Card */}
-        <div className="row justify-content-center mb-5">
+        {/* Map */}
+        <motion.div
+          className="row justify-content-center mb-5"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
           <div className="col-lg-8">
-            <div className="map-card shadow-lg rounded-4 overflow-hidden">
+            <div className="shadow-lg rounded-4 overflow-hidden bg-white">
               <iframe
-                title="Aptech North Nazimabad Karachi"
+                title="Plant Palace Location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.310172823015!2d67.05931007504108!3d24.9159817582286!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f8b918f4f97%3A0x8b3e9c872cb99b7e!2sAptech%20North%20Nazimabad%2C%20Karachi!5e0!3m2!1sen!2s!4v1693600000000!5m2!1sen!2s"
                 width="100%"
                 height="300"
@@ -52,17 +66,28 @@ function Contact() {
               ></iframe>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Contact Form Card */}
-        <div className="row justify-content-center">
+        {/* Contact Form */}
+        <motion.div
+          className="row justify-content-center"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
           <div className="col-lg-8">
-            <div className="contact-card p-4 shadow-lg rounded-4">
+            <div className="p-4 shadow-lg rounded-4 bg-white">
               <div className="mb-4 text-center">
-                <p><strong>Email:</strong> <a href="mailto:contact@plantpalace.com">contact@plantpalace.com</a></p>
+                <p>
+                  <strong>Email:</strong>{" "}
+                  <a href="mailto:contact@plantpalace.com" className="text-success">
+                    contact@plantpalace.com
+                  </a>
+                </p>
               </div>
 
               <form onSubmit={handleSubmit} className="row g-3">
+                {/* Name */}
                 <div className="col-md-6">
                   <div className="form-floating">
                     <input
@@ -79,6 +104,7 @@ function Contact() {
                   </div>
                 </div>
 
+                {/* Email */}
                 <div className="col-md-6">
                   <div className="form-floating">
                     <input
@@ -95,6 +121,7 @@ function Contact() {
                   </div>
                 </div>
 
+                {/* Subject */}
                 <div className="col-12">
                   <div className="form-floating">
                     <input
@@ -111,6 +138,7 @@ function Contact() {
                   </div>
                 </div>
 
+                {/* Message */}
                 <div className="col-12">
                   <div className="form-floating">
                     <textarea
@@ -122,31 +150,58 @@ function Contact() {
                       placeholder="Your Message"
                       rows="5"
                       required
+                      style={{ minHeight: "120px" }}
                     ></textarea>
                     <label htmlFor="message">Message</label>
                   </div>
                 </div>
 
+                {/* Submit */}
                 <div className="col-12">
-                  <button
+                  <motion.button
+                    whileTap={{ scale: 0.95 }}
+                    whileHover={{
+                      scale: 1.05,
+                      boxShadow: "0px 8px 20px rgba(0, 128, 0, 0.3)",
+                    }}
                     type="submit"
-                    className="btn btn-success w-100"
+                    className="btn btn-success w-100 fw-semibold"
                     disabled={submitting}
                   >
-                    {submitting && <span className="spinner-border spinner-border-sm me-2"></span>}
+                    {submitting && (
+                      <span className="spinner-border spinner-border-sm me-2"></span>
+                    )}
                     {submitting ? "Sending..." : "Send Message"}
-                  </button>
+                  </motion.button>
                 </div>
               </form>
 
+              {/* Success Animation */}
               {submitted && (
-                <div className="alert alert-success text-center mt-3 fade-in">
-                  Your message has been sent! 🎉
-                </div>
+                <motion.div
+                  className="mt-3 text-center"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  <div className="alert alert-success fade-in">
+                    Your message has been sent! 🎉
+                  </div>
+                  {[...Array(20)].map((_, i) => (
+                    <motion.span
+                      key={i}
+                      className="confetti"
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                    >
+                      🎊
+                    </motion.span>
+                  ))}
+                </motion.div>
               )}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

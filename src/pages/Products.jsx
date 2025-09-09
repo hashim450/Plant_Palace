@@ -3,17 +3,23 @@ import { useCart } from "../context/CartContext";
 import plantData from "../data/plants.json";
 import "../index.css";
 
-const categories = ["All", "Indoor", "Outdoor", "Succulents", "Flowering"];
-const lightOptions = ["All", "Indirect Light", "Bright Indirect", "Full Sun", "Low/Medium"];
-const waterOptions = ["All", "Weekly", "Every 2-3 weeks", "Every 3 weeks", "Every 2 days"];
+const categories = ["All (Categories)", "Indoor", "Outdoor", "Succulents", "Flowering"];
+const lightOptions = ["All (Light)", "Indirect Light", "Bright Indirect", "Full Sun", "Low/Medium"];
+const waterOptions = [
+  "All (Water)",
+  "Water Weekly",
+  "Water Every 2-3 weeks",
+  "Water Every 3 weeks",
+  "Water Every 2 days",
+];
 
 function Products() {
   const { addToCart } = useCart();
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState("All (Categories)");
   const [sortOption, setSortOption] = useState("default");
-  const [lightFilter, setLightFilter] = useState("All");
-  const [waterFilter, setWaterFilter] = useState("All");
+  const [lightFilter, setLightFilter] = useState("All (Light)");
+  const [waterFilter, setWaterFilter] = useState("All (Water)");
   const [modalPlant, setModalPlant] = useState(null);
   const [showModal, setShowModal] = useState(false);
 
@@ -29,10 +35,18 @@ function Products() {
 
   // Filter & search
   const filteredPlants = plantData
-    .filter(p => selectedCategory === "All" || p.category === selectedCategory)
-    .filter(p => p.name?.toLowerCase().includes(searchTerm.toLowerCase()))
-    .filter(p => lightFilter === "All" || p.light?.toLowerCase().includes(lightFilter.toLowerCase()))
-    .filter(p => waterFilter === "All" || p.watering?.toLowerCase().includes(waterFilter.toLowerCase()));
+    .filter((p) => {
+      if (selectedCategory === "All (Categories)") return true;
+      if (selectedCategory === "Succulents") return p.category.toLowerCase() === "succulent";
+      return p.category.toLowerCase() === selectedCategory.toLowerCase();
+    })
+    .filter((p) => p.name?.toLowerCase().includes(searchTerm.toLowerCase()))
+    .filter((p) => lightFilter === "All (Light)" || p.light?.toLowerCase().includes(lightFilter.toLowerCase()))
+    .filter(
+      (p) =>
+        waterFilter === "All (Water)" ||
+        p.watering?.toLowerCase().includes(waterFilter.toLowerCase().replace("water ", ""))
+    );
 
   // Sort
   const sortedPlants = [...filteredPlants].sort((a, b) => {
@@ -45,7 +59,12 @@ function Products() {
 
   return (
     <div className="container py-5">
-      <h2 className="text-center mb-4">Plant Catalog</h2>
+      {/* Header */}
+      <div className="text-center mb-5 py-5">
+        <h1 className="fw-bold text-success display-4">Seasonal Picks</h1>
+        <p className="text-muted fs-5">Curated collections for every season and occasion.</p>
+      </div>
+
 
       {/* Search, Sort, Filters */}
       <div className="row mb-4 g-2">
@@ -60,7 +79,11 @@ function Products() {
         </div>
         <div className="col-md-2">
           <select className="form-select" value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
-            {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
           </select>
         </div>
         <div className="col-md-2">
@@ -74,12 +97,20 @@ function Products() {
         </div>
         <div className="col-md-2">
           <select className="form-select" value={lightFilter} onChange={(e) => setLightFilter(e.target.value)}>
-            {lightOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+            {lightOptions.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
           </select>
         </div>
         <div className="col-md-2">
           <select className="form-select" value={waterFilter} onChange={(e) => setWaterFilter(e.target.value)}>
-            {waterOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+            {waterOptions.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -93,7 +124,10 @@ function Products() {
             <div className="col-md-4 col-sm-6" key={plant.id}>
               <div
                 className="card product-card text-center h-100 animate-card"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                style={{
+                  animationDelay: `${index * 0.1}s`,
+                  boxShadow: "0 4px 12px rgba(0, 128, 0, 0.15)",
+                }}
               >
                 <img src={plant.image} alt={plant.name} className="card-img-top" />
                 <div className="card-body d-flex flex-column">
@@ -124,7 +158,7 @@ function Products() {
             <div className="modal-body d-flex flex-column flex-md-row gap-4">
               {/* Image */}
               <div className="modal-image flex-shrink-0 text-center">
-                <img src={modalPlant.image} alt={modalPlant.name} className="img-fluid rounded" />
+                <img src={modalPlant.image} alt={modalPlant.name} className="img-fluid rounded shadow" />
               </div>
 
               {/* Details */}
@@ -134,7 +168,7 @@ function Products() {
                   <h5 className="text-muted mb-3 fst-italic">{modalPlant.scientificName}</h5>
                   <p>🏷️ <strong>Category:</strong> {modalPlant.category}</p>
                   <p>🌍 <strong>Origin:</strong> {modalPlant.origin}</p>
-                  <p>💧 <strong>Water:</strong> {modalPlant.watering}</p>
+                  <p>💧 <strong>Water</strong> {modalPlant.watering}</p>
                   <p>🌞 <strong>Light:</strong> {modalPlant.light}</p>
                   <p>🌡️ <strong>Temperature:</strong> {modalPlant.temperature || "Moderate"}</p>
                   <p>📏 <strong>Size:</strong> {modalPlant.size || "Varies"}</p>
@@ -142,7 +176,13 @@ function Products() {
                 </div>
 
                 <div className="mt-3 d-flex gap-2">
-                  <button className="btn btn-outline-success flex-fill" onClick={() => { addToCart(modalPlant); closeModal(); }}>
+                  <button
+                    className="btn btn-outline-success flex-fill"
+                    onClick={() => {
+                      addToCart(modalPlant);
+                      closeModal();
+                    }}
+                  >
                     Add to Cart
                   </button>
                   <button className="btn btn-secondary flex-fill" onClick={closeModal}>

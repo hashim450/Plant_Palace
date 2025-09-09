@@ -47,8 +47,14 @@ function Cart() {
   if (cart.length === 0) {
     return (
       <div className="main-content">
+        {/* Header */}
+        <div className="text-center mb-5 py-5 cart-header">
+          <h1 className="fw-bold display-4">Your Cart is Blooming</h1>
+          <p className="fs-5">Take these plants from basket to doorstep.</p>
+        </div>
+
         <div className="cart-empty">
-          <h2 className="mb-4">🛒 Your cart is empty</h2>
+          <h2 className="mb-4">Your cart is empty</h2>
           <p className="text-muted">Add some products to your cart to get started!</p>
           <button
             className="btn btn-outline-primary mt-3"
@@ -63,9 +69,13 @@ function Cart() {
 
   return (
     <div className="main-content">
-      <div className="container py-5">
-        <h2 className="mb-5 text-center cart-title">Your Cart</h2>
+      {/* Header */}
+      <div className="text-center mb-5 py-5 cart-header">
+        <h1 className="fw-bold display-4">🛒 Your Shopping Cart</h1>
+        <p className="fs-5">Review your items before checkout</p>
+      </div>
 
+      <div className="container py-5">
         {/* Cart Items */}
         <div className="row g-4">
           {cart.map((item) => (
@@ -77,7 +87,6 @@ function Cart() {
             >
               <div className="card cart-card shadow-sm border-0">
                 <div className="card-body d-flex flex-column flex-md-row justify-content-between align-items-center">
-                  
                   {/* Product Info */}
                   <div className="d-flex align-items-center mb-3 mb-md-0">
                     <img
@@ -130,16 +139,17 @@ function Cart() {
         </div>
 
         {/* Checkout Card */}
-        <div className={`card checkout-card shadow-sm border-0 mt-5 ${bounceCard ? "bounce-card" : ""}`}>
+        <div
+          className={`card checkout-card shadow-sm border-0 mt-5 ${
+            bounceCard ? "bounce-card" : ""
+          }`}
+        >
           <div className="card-body">
             <h3 className="card-title mb-4 text-center">Order Summary</h3>
 
             {/* Remove All Button */}
             <div className="d-flex justify-content-end mb-3">
-              <button
-                className="btn btn-danger btn-sm"
-                onClick={clearCart}
-              >
+              <button className="btn btn-danger btn-sm" onClick={clearCart}>
                 Remove All
               </button>
             </div>
@@ -163,7 +173,9 @@ function Cart() {
                       <small className="text-muted">{item.quantity} pcs</small>
                     </div>
                   </div>
-                  <div className="fw-bold">${(item.price * item.quantity).toFixed(2)}</div>
+                  <div className="fw-bold">
+                    ${(item.price * item.quantity).toFixed(2)}
+                  </div>
                 </div>
               ))}
             </div>
@@ -180,7 +192,9 @@ function Cart() {
 
             {/* Description */}
             <p className="text-muted text-center mb-4">
-              You are about to purchase {cart.length} {cart.length > 1 ? "items" : "item"} from our store. Make sure your details are correct before checkout.
+              You are about to purchase {cart.length}{" "}
+              {cart.length > 1 ? "items" : "item"} from our store. Make sure
+              your details are correct before checkout.
             </p>
 
             {/* Actions */}
